@@ -161,8 +161,8 @@ class Manager implements Renderable
         $openGraph = $this->defaultOf('openGraph');
         $twitter = $this->defaultOf('twitter');
 
-        $this->elements['openGraph'] = new OpenGraph(is_array($openGraph) ? $openGraph : []);
-        $this->elements['twitter'] = new Twitter(is_array($twitter) ? $twitter : []);
+        $this->elements['openGraph'] = new OpenGraph(is_array($openGraph) ? $openGraph : [], $this);
+        $this->elements['twitter'] = new Twitter(is_array($twitter) ? $twitter : [], $this);
     }
 
     /**
