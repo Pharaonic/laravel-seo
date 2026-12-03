@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use Illuminate\Container\Container;
 use Pharaonic\Laravel\SEO\Classes\Manager;
 use Pharaonic\Laravel\SEO\Support\MessageResolver;
