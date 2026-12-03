@@ -49,3 +49,13 @@ return [
 | `default.twitter.site` | `twitter:site`, with or without the `@` |
 | `default.twitter.creator` | `twitter:creator`, with or without the `@` |
 | `elements` | Extra elements, or replacements for built-in ones. See [Custom Elements](#custom-elements) |
+
+### Translations
+
+Exception messages, such as `Element missing not found.`, are translated in English and Arabic and follow the application locale. To change them, publish the files to `resources/lang/vendor/seo`:
+
+```bash
+php artisan vendor:publish --tag=seo-translations
+```
+
+The messages are in `exceptions.php` for each language.
