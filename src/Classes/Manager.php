@@ -26,6 +26,7 @@ use Pharaonic\Laravel\SEO\Elements\Robots;
 use Pharaonic\Laravel\SEO\Elements\Title;
 use Pharaonic\Laravel\SEO\Elements\Twitter;
 use Pharaonic\Laravel\SEO\Elements\Viewport;
+use Pharaonic\Laravel\SEO\Support\MessageResolver;
 
 /**
  * SEO Elements Manager.
@@ -99,7 +100,7 @@ class Manager implements Renderable
         $config ??= Container::getInstance()->make('config');
 
         if (! $config instanceof Repository) {
-            throw new InvalidArgumentException('The SEO manager needs the configuration repository.');
+            throw new InvalidArgumentException(MessageResolver::resolve('config_repository_missing'));
         }
 
         $this->config = $config;
@@ -120,7 +121,7 @@ class Manager implements Renderable
         $element = $this->elements[self::ALIASES[$name] ?? $name] ?? null;
 
         if (! is_object($element)) {
-            throw new InvalidArgumentException("Element $name not found.");
+            throw new InvalidArgumentException(MessageResolver::resolve('element_not_found', ['name' => $name]));
         }
 
         return $element;
@@ -150,7 +151,7 @@ class Manager implements Renderable
         foreach ($elements as $name => $class) {
             if (! is_string($name) || ! is_string($class)
                 || (! is_subclass_of($class, SingleElement::class) && ! is_subclass_of($class, MultipleElement::class))) {
-                throw new InvalidArgumentException('Class '.(is_string($class) ? $class : get_debug_type($class)).' must extends SingleElement or MultipleElement.');
+                throw new InvalidArgumentException(MessageResolver::resolve('element_class_invalid', ['class' => is_string($class) ? $class : get_debug_type($class)]));
             }
 
             $default = $this->defaultOf($name);
@@ -191,14 +192,14 @@ class Manager implements Renderable
     public function model(Model $model): void
     {
         if (! $model instanceof SEOContract) {
-            throw new InvalidArgumentException('Model must implement SEOContract');
+            throw new InvalidArgumentException(MessageResolver::resolve('model_contract_missing'));
         }
 
         foreach ($model->seo() as $key => $value) {
             $element = $this->elements[self::ALIASES[$key] ?? $key] ?? null;
 
             if (! is_object($element)) {
-                throw new InvalidArgumentException("Element $key not found.");
+                throw new InvalidArgumentException(MessageResolver::resolve('element_not_found', ['name' => (string) $key]));
             }
 
             if ($value === null) {
@@ -216,7 +217,7 @@ class Manager implements Renderable
             } elseif (is_string($value) || is_array($value)) {
                 $element->set($value);
             } else {
-                throw new InvalidArgumentException("Element $key expects a string or an array.");
+                throw new InvalidArgumentException(MessageResolver::resolve('element_value_invalid', ['name' => (string) $key]));
             }
         }
     }
