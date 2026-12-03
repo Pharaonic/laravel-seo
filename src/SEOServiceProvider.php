@@ -22,6 +22,7 @@ class SEOServiceProvider extends ServiceProvider
         $this->mergeConfigFrom(__DIR__.'/../config/seo.php', 'pharaonic.seo');
 
         $this->app->singleton('pharaonic-seo', fn () => new Manager);
+        $this->app->alias('pharaonic-seo', Manager::class);
     }
 
     /**
