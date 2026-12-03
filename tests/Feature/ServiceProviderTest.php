@@ -19,6 +19,14 @@ test('it binds one manager', function () {
         ->and($this->app->make('pharaonic-seo'))->toBe(seo());
 });
 
+test('an injected manager is the one seo() renders', function () {
+    $injected = $this->app->make(Manager::class);
+    $injected->title->set('Injected');
+
+    expect($injected)->toBe(seo())
+        ->and(seo()->render())->toContain('<title>Injected</title>');
+});
+
 test('it publishes the configuration with the pharaonic tags', function (string $tag) {
     $paths = ServiceProvider::pathsToPublish(SEOServiceProvider::class, $tag);
 
