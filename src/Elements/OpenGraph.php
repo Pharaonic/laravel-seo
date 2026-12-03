@@ -6,6 +6,7 @@ use Illuminate\Container\Container;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Contracts\Routing\UrlGenerator;
 use Illuminate\Contracts\Support\Renderable;
+use Pharaonic\Laravel\SEO\Classes\Manager;
 
 class OpenGraph implements Renderable
 {
@@ -20,12 +21,19 @@ class OpenGraph implements Renderable
     protected string|null $siteName;
 
     /**
+     * The manager that owns the card, whose title, description, images and alternates it renders.
+     */
+    private ?Manager $manager;
+
+    /**
      * Create a new Open-Graph Card instance.
      *
      * @param  array<mixed>  $defaults
+     * @param  Manager|null  $manager  The owning manager; `seo()` when null.
      */
-    public function __construct(array $defaults = [])
+    public function __construct(array $defaults = [], ?Manager $manager = null)
     {
+        $this->manager = $manager;
         $this->type = is_string($defaults['type'] ?? null) ? $defaults['type'] : null;
         $this->siteName = is_string($defaults['site_name'] ?? null) ? $defaults['site_name'] : null;
     }
@@ -101,7 +109,7 @@ class OpenGraph implements Renderable
 
         $locales = [];
 
-        foreach (seo()->alternates->get() ?? [] as $alternate) {
+        foreach ($this->manager()->alternates->get() ?? [] as $alternate) {
             if (is_array($alternate) && is_string($alternate['lang'] ?? null)) {
                 $locales[] = str_replace('.', '_', $alternate['lang']);
             }
@@ -119,21 +127,29 @@ class OpenGraph implements Renderable
             $tags['og:site_name'] = $this->siteName;
         }
 
-        if ($title = seo()->title->get()) {
+        if ($title = $this->manager()->title->get()) {
             $tags['og:title'] = $title;
         }
 
-        if ($description = seo()->description->get()) {
+        if ($description = $this->manager()->description->get()) {
             $tags['og:description'] = $description;
         }
 
-        $images = array_values(array_filter(seo()->images->get() ?? [], 'is_string'));
+        $images = array_values(array_filter($this->manager()->images->get() ?? [], 'is_string'));
 
         if ($images) {
             $tags['og:image'] = $images;
         }
 
         return $tags;
+    }
+
+    /**
+     * Get the manager that owns the card.
+     */
+    private function manager(): Manager
+    {
+        return $this->manager ?? seo();
     }
 
     /**
