@@ -39,12 +39,34 @@ class ServiceProviderTest extends TestCase
     public function test_it_publishes_the_configuration_with_the_pharaonic_tags(): void
     {
         $source = realpath(__DIR__.'/../../config/seo.php');
+        $target = $this->app->configPath('pharaonic/seo.php');
 
         foreach (['pharaonic', 'laravel-seo', 'pharaonic-config', 'seo-config'] as $tag) {
             $paths = ServiceProvider::pathsToPublish(SEOServiceProvider::class, $tag);
 
-            $this->assertSame([$this->app->configPath('pharaonic/seo.php')], array_values($paths), $tag);
-            $this->assertSame($source, realpath((string) array_key_first($paths)), $tag);
+            $this->assertContains($target, $paths, $tag);
+            $this->assertSame($source, realpath((string) array_search($target, $paths, true)), $tag);
+        }
+
+        foreach (['pharaonic-config', 'seo-config'] as $tag) {
+            $this->assertCount(1, ServiceProvider::pathsToPublish(SEOServiceProvider::class, $tag), $tag);
+        }
+    }
+
+    public function test_it_publishes_the_translations_with_the_pharaonic_tags(): void
+    {
+        $source = realpath(__DIR__.'/../../resources/lang');
+        $target = $this->app->resourcePath('lang/vendor/seo');
+
+        foreach (['pharaonic', 'laravel-seo', 'pharaonic-translations', 'seo-translations'] as $tag) {
+            $paths = ServiceProvider::pathsToPublish(SEOServiceProvider::class, $tag);
+
+            $this->assertContains($target, $paths, $tag);
+            $this->assertSame($source, realpath((string) array_search($target, $paths, true)), $tag);
+        }
+
+        foreach (['pharaonic-translations', 'seo-translations'] as $tag) {
+            $this->assertCount(1, ServiceProvider::pathsToPublish(SEOServiceProvider::class, $tag), $tag);
         }
     }
 
