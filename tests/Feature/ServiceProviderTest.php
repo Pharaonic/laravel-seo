@@ -27,6 +27,15 @@ class ServiceProviderTest extends TestCase
         $this->assertSame(seo(), $this->app->make('pharaonic-seo'));
     }
 
+    public function test_an_injected_manager_is_the_one_seo_renders(): void
+    {
+        $injected = $this->app->make(Manager::class);
+        $injected->title->set('Injected');
+
+        $this->assertSame(seo(), $injected);
+        $this->assertStringContainsString('<title>Injected</title>', seo()->render());
+    }
+
     public function test_it_publishes_the_configuration_with_the_pharaonic_tags(): void
     {
         $source = realpath(__DIR__.'/../../config/seo.php');
