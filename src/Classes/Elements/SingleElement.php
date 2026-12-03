@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Pharaonic\Laravel\SEO\Classes\Elements;
 
 use Pharaonic\Laravel\SEO\Classes\BaseElement;
