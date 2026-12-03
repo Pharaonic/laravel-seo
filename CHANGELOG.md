@@ -2,6 +2,30 @@
 
 All notable changes to this project are documented here.
 
+## 12.2.0 - Unreleased
+
+### Added
+
+- Exception messages are translatable, in English and Arabic, under the `seo` namespace. Publish them to `lang/vendor/seo` with the `pharaonic`, `laravel-seo`, `pharaonic-translations` or `seo-translations` tag.
+
+### Changed
+
+- `Manager` is bound to the `pharaonic-seo` instance, so injecting it gives the manager that `seo()` and `@seo` use. Before, the container built a separate manager whose tags were never printed.
+- Every PHP file declares `strict_types=1`.
+- The helper file is `src/helpers.php`.
+- CI runs staged validation, style, analysis, tests, security and archive jobs behind one required quality gate, with third-party actions pinned to commit SHAs.
+
+### Fixed
+
+- A job dispatched on the `sync` queue no longer clears the tags of the request that dispatched it. Jobs run by a queue worker still start with fresh tags.
+- The Open Graph and Twitter cards read the title, description, images and alternates of the manager they belong to, instead of the shared `seo()` manager.
+
+### Compatibility
+
+- Behavior changes from 12.1.x: the two items above that concern the injected `Manager` and sync-queue jobs. No code change is needed.
+- The English exception messages are unchanged.
+- Requirements are unchanged: PHP 8.2, 8.3, 8.4 or 8.5 and Laravel 12.0+.
+
 ## 12.1.0 - 2026-11-08
 
 ### Added
