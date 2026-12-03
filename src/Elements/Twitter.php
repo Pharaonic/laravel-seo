@@ -3,6 +3,7 @@
 namespace Pharaonic\Laravel\SEO\Elements;
 
 use Illuminate\Contracts\Support\Renderable;
+use Pharaonic\Laravel\SEO\Classes\Manager;
 
 class Twitter implements Renderable
 {
@@ -22,12 +23,19 @@ class Twitter implements Renderable
     protected ?string $creator;
 
     /**
+     * The manager that owns the card, whose title, description, images and alternates it renders.
+     */
+    private ?Manager $manager;
+
+    /**
      * Create a new Twitter Card instance.
      *
      * @param  array<mixed>  $defaults
+     * @param  Manager|null  $manager  The owning manager; `seo()` when null.
      */
-    public function __construct(array $defaults = [])
+    public function __construct(array $defaults = [], ?Manager $manager = null)
     {
+        $this->manager = $manager;
         $this->card = is_string($defaults['card'] ?? null) ? $defaults['card'] : null;
         $this->site = is_string($defaults['site'] ?? null) ? $this->handle($defaults['site']) : null;
         $this->creator = is_string($defaults['creator'] ?? null) ? $this->handle($defaults['creator']) : null;
@@ -124,16 +132,16 @@ class Twitter implements Renderable
             $tags['twitter:creator'] = $this->creator;
         }
 
-        if ($title = seo()->title->get()) {
+        if ($title = $this->manager()->title->get()) {
             $tags['twitter:title'] = $title;
         }
 
-        if ($description = seo()->description->get()) {
+        if ($description = $this->manager()->description->get()) {
             $tags['twitter:description'] = $description;
         }
 
         // A Twitter card takes a single image.
-        foreach (seo()->images->get() ?? [] as $image) {
+        foreach ($this->manager()->images->get() ?? [] as $image) {
             if (is_string($image)) {
                 $tags['twitter:image'] = $image;
 
@@ -150,6 +158,14 @@ class Twitter implements Renderable
     private function handle(string $username): string
     {
         return '@'.ltrim($username, '@');
+    }
+
+    /**
+     * Get the manager that owns the card.
+     */
+    private function manager(): Manager
+    {
+        return $this->manager ?? seo();
     }
 
     /**
