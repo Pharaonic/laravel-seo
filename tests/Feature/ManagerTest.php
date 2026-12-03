@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use Illuminate\Database\Eloquent\Model;
 use Pharaonic\Laravel\SEO\Classes\Elements\SingleElement;
 use Pharaonic\Laravel\SEO\Classes\Manager;

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use Pharaonic\Laravel\SEO\Tests\Models\Article;
 
 test('an element is set and read back', function () {
