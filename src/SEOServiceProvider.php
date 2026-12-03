@@ -37,7 +37,13 @@ class SEOServiceProvider extends ServiceProvider
             $this->publishes([
                 __DIR__.'/../config/seo.php' => $this->app->configPath('pharaonic/seo.php'),
             ], ['pharaonic', 'laravel-seo', 'pharaonic-config', 'seo-config', 'config', 'seo']);
+
+            $this->publishes([
+                __DIR__.'/../resources/lang' => $this->app->resourcePath('lang/vendor/seo'),
+            ], ['pharaonic', 'laravel-seo', 'pharaonic-translations', 'seo-translations']);
         }
+
+        $this->loadTranslationsFrom(__DIR__.'/../resources/lang', 'seo');
 
         // The directives come from a manager of their own, so booting never resolves `pharaonic-seo`:
         // an Octane worker boots once and would share those tags with every request.
