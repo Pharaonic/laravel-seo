@@ -3,6 +3,10 @@
 A model that implements `SEOContract` returns its SEO data from `seo()`. The keys are element names, plus `open_graph` and `twitter` for the cards.
 
 ```php title="app/Post.php"
+<?php
+
+namespace App;
+
 use Illuminate\Database\Eloquent\Model;
 use Pharaonic\Laravel\SEO\Contracts\SEOContract;
 
