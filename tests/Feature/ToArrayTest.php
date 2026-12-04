@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use Pharaonic\Laravel\SEO\Classes\Elements\MultipleElement;
 use Pharaonic\Laravel\SEO\Classes\Elements\SingleElement;
 
