@@ -2,7 +2,7 @@
 
 ### Manager
 
-`seo()` returns `Pharaonic\Laravel\SEO\Classes\Manager`, one per request or queued job.
+`seo()` returns `Pharaonic\Laravel\SEO\Classes\Manager`, one per request or per job run by a queue worker. Injecting `Manager` through the container gives the same instance.
 
 | Member | Description | Returns |
 | --- | --- | --- |
@@ -30,10 +30,10 @@
 
 | Method | Description | Returns |
 | --- | --- | --- |
-| `set(array\|string $value)` | Replaces the list. A string is split on `, ` | `static` |
+| `set(array\|string $value)` | Replaces the list. A string is split on `, ` (a comma and a space) | `static` |
 | `add(string $value)` | Appends to `keywords` or `images` | `static` |
 | `add(string $lang, string $url)` | Appends to `alternates` | `static` |
-| `remove(int $index)` | Removes an entry and reindexes the list | `static` |
+| `remove(int $index)` | Removes an entry and reindexes the list. An index that doesn't exist changes nothing | `static` |
 | `get()` | The list | `?array` |
 | `clear()` | Removes the list | `static` |
 | `getName()` | The element name | `string` |
