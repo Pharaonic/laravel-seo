@@ -39,5 +39,5 @@ A child view runs before its layout, so values set in the view are ready when `@
 | `@seoTwitterCreator(...)` | `seo()->twitter->setCreator(...)` |
 
 :::warning Deprecated Directives
-The 2.x directives without the `seo` prefix, such as `@title` and `@keyword`, still work but are deprecated. They are removed in the first line that supports PHP 8.6.
+The 2.x directives without the `seo` prefix, such as `@title` and `@keyword`, still work but are deprecated. They are removed in the next major line (14.x).
 :::

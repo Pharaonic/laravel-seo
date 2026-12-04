@@ -23,7 +23,7 @@ class BladeDirectives
 
     /**
      * Register `@seo` and every element directive, as `@seoTitle` and as the deprecated 2.x `@title`.
-     * The 2.x names are removed in the first line that supports PHP 8.6.
+     * The 2.x names are removed in the next major line (14.x).
      */
     public function register(BladeCompiler $blade, Manager $seo): void
     {

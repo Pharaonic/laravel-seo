@@ -7,6 +7,11 @@ All notable changes to this project are documented here.
 ### Added
 
 - Laravel Boost resources: a `resources/boost/guidelines/core.blade.php` guideline and a `seo-development` skill, installed by `php artisan boost:install`. The docs have an AI Ready section.
+- Supports PHP 8.6.
+
+### Changed
+
+- The deprecated 2.x names (unprefixed directives such as `@title`, the `Pharaonic.seo` and `open-graph` keys, the `copyrights` element and `Copyrights` class, and the `config` and `seo` publish tags) still work on this line now that it supports PHP 8.6. They are removed in the next major line (14.x), not in the first line that supports PHP 8.6 as announced before.
 
 ## 13.2.0 - 2026-12-04
 

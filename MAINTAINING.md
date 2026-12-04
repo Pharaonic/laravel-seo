@@ -25,7 +25,7 @@ Configuration keys (`pharaonic.seo.*`), publish tags, and registered Blade, Arti
 - `pharaonic-seo` holds the tags of one request or one queued job: booting must never resolve it (the directives use a manager of their own), and `JobProcessing` forgets it, except for a `SyncJob`, which runs inside the request that dispatched it.
 - The Open Graph and Twitter cards read the manager that built them, never the shared one.
 - Exception messages live in `resources/lang/{en,ar}/exceptions.php` under the `seo` namespace and are resolved by `Support\MessageResolver`, which falls back to the English file when no translator is bound. Translation keys are public API.
-- Canonical directives are `seo`-prefixed (`@seoTitle`). The 2.x names are deprecated aliases: unprefixed directives, the `Pharaonic.seo` key (still read before `pharaonic.seo` when an application published the 2.x file), the `open-graph` key, the `copyrights` element (an alias of `copyright`, also as `@copyrights` and the `Copyrights` class), and the `config` and `seo` publish tags. They stay on every existing line and are removed only in the first line that supports PHP 8.6.
+- Canonical directives are `seo`-prefixed (`@seoTitle`). The 2.x names are deprecated aliases: unprefixed directives, the `Pharaonic.seo` key (still read before `pharaonic.seo` when an application published the 2.x file), the `open-graph` key, the `copyrights` element (an alias of `copyright`, also as `@copyrights` and the `Copyrights` class), and the `config` and `seo` publish tags. They stay on every existing line, `13.x` included although it supports PHP 8.6, and are removed only in the next major line (`14.x`).
 
 ## Package-specific constraints
 
