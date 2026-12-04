@@ -1,10 +1,17 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Pharaonic\Laravel\SEO;
 
 use Illuminate\View\Compilers\BladeCompiler;
 use Pharaonic\Laravel\SEO\Classes\Manager;
 
+/**
+ * Registers the package's Blade directives for the service provider.
+ *
+ * @internal
+ */
 class BladeDirectives
 {
     /**
