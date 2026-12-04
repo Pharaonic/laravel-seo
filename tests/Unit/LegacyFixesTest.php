@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Pharaonic\Laravel\SEO\Tests\Unit;
 
 use Illuminate\Contracts\Queue\Job;
