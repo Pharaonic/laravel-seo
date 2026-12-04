@@ -9,6 +9,7 @@
   - [Eloquent Models](#models)
   - [Blade Directives](#blade-directives)
   - [Custom Elements](#custom-elements)
+  - [AI Ready](#ai-ready)
 - API Reference
   - [Methods](#api-reference)
 - Examples
