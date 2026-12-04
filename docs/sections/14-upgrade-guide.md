@@ -1,5 +1,9 @@
 ## Upgrade Guide
 
+### From 13.2.x to 13.3
+
+There are no required steps. The line supports PHP 8.6, and the deprecated 2.x names still work on it: they are removed in the next major line (14.x).
+
 ### From 13.1.x to 13.2
 
 There are no required steps. Three behaviors change:
@@ -14,7 +18,7 @@ The 2.x API keeps working: every method, element, configuration key, publish tag
 
 #### Requirements
 
-The package now depends on `illuminate/*` components instead of `laravel/framework`, and has one line per Laravel version. Install the line of your Laravel version; this one requires PHP 8.3, 8.4 or 8.5 and Laravel 13.0+.
+The package now depends on `illuminate/*` components instead of `laravel/framework`, and has one line per Laravel version. Install the line of your Laravel version; this one requires PHP 8.3, 8.4, 8.5 or 8.6 and Laravel 13.0+.
 
 #### Renamed APIs
 
@@ -29,7 +33,7 @@ The package now depends on `illuminate/*` components instead of `laravel/framewo
 A configuration file published by 2.x is still read. To move it, publish the new file, copy your values into it and delete the old one.
 
 :::warning Deprecated Names
-The 2.x names are deprecated. They keep working on every current line and are removed in the first line that supports PHP 8.6.
+The 2.x names are deprecated. They keep working on every current line, 13.x included, and are removed in the next major line (14.x).
 :::
 
 #### Changed Output

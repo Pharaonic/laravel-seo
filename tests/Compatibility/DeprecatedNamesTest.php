@@ -7,7 +7,7 @@ use Pharaonic\Laravel\SEO\Classes\Manager;
 use Pharaonic\Laravel\SEO\SEOServiceProvider;
 use Pharaonic\Laravel\SEO\Tests\Models\Article;
 
-// The deprecated 2.x names keep working until the first line that supports PHP 8.6.
+// The deprecated 2.x names keep working until the next major line (14.x).
 
 test('the 2.x directives compile like the canonical ones', function () {
     $directives = [
