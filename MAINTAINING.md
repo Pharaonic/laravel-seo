@@ -31,6 +31,7 @@ Configuration keys (`pharaonic.seo.*`), publish tags, and registered Blade, Arti
 
 - `illuminate/database` is required only for the `Model` type of `Manager::model()`. `Illuminate\Queue\Events\JobProcessing` and `Illuminate\Queue\Jobs\SyncJob` are only referenced by an event listener and an `instanceof` check, which run only when the queue is installed, so `illuminate/queue` is not required. `illuminate/translation` is not required either: the translator is reached through the container and its contract.
 - Outputs that were wrong in 2.x are fixed and listed in `tests/Unit/LegacyFixesTest.php` and the changelog; `tests/Compatibility` pins the 2.x behavior that is kept.
+- From `10.x` on, the package ships Laravel Boost resources: `resources/boost/guidelines/core.blade.php` and `resources/boost/skills/seo-development/SKILL.md`, checked by `tests/Unit/BoostResourcesTest.php`. They describe only public API, are the same on every line from `10.x` except the guideline's note on which Boost installs the skill, and change with the API. The guideline is a Blade file and the package registers `@seo` and a directive per element (plus the unprefixed 2.x names such as `@title`), so every directive name and code snippet stays inside `@verbatim`, or Boost would compile it. The lines below `10.x` have none, because Boost needs Laravel 10.
 
 ## Branch notes
 

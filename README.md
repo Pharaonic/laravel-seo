@@ -9,6 +9,7 @@
   <a href="https://packagist.org/packages/Pharaonic/laravel-seo" target="_blank"><img src="https://img.shields.io/static/v1?label=Packagist&message=pharaonic/laravel-seo&color=blue&logo=packagist&logoColor=white" alt="Source"></a>
   <a href="https://packagist.org/packages/pharaonic/laravel-seo" target="_blank"><img src="https://poser.pugx.org/pharaonic/laravel-seo/v" alt="Packagist Version"></a>
   <a href="https://packagist.org/packages/pharaonic/laravel-seo" target="_blank"><img src="https://poser.pugx.org/pharaonic/laravel-seo/downloads" alt="Packagist Downloads"></a>
+  <a href="https://pharaonic.dev/packages/laravel/seo#ai-ready" target="_blank"><img src="https://img.shields.io/static/v1?label=AI%20Ready&message=Laravel%20Boost&color=8B5CF6&style=flat-square" alt="AI Ready: Laravel Boost"></a>
 </p>
 
 <h3 align="center">SEO meta tags, Open Graph and Twitter cards for Laravel.</h3>
@@ -39,6 +40,10 @@ seo()->images->add('https://pharaonic.dev/cover.png');
     @seo
 </head>
 ```
+
+## AI Ready
+
+The package ships [Laravel Boost](https://laravel.com/docs/boost) resources: run `php artisan boost:install` in your application and choose Laravel SEO. See [AI Ready](https://pharaonic.dev/packages/laravel/seo#ai-ready).
 
 ## Documentation
 
