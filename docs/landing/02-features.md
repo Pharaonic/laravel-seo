@@ -23,4 +23,7 @@ items:
   - icon: shield-check
     title: Safe by Default
     text: Every value is HTML-escaped, and tags never leak between Octane requests or queued jobs.
+  - icon: bot
+    title: AI Ready
+    text: "Ships a Laravel Boost guideline, installed by `php artisan boost:install`, so Claude Code, Cursor, Codex or Copilot know the package; the `seo-development` skill is a Boost 2 addition."
 ---
