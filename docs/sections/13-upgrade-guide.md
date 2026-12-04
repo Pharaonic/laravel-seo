@@ -1,12 +1,22 @@
-## Upgrading from 2.x
+## Upgrade Guide
+
+### From 10.1.x to 10.2
+
+There are no required steps. Three behaviors change:
+
+- A `Manager` injected through the container is now the same instance as `seo()`, so tags set through it are printed by `@seo`. Before, the container built a separate manager whose tags were never printed.
+- A job dispatched on the `sync` queue no longer clears the tags of the request that dispatched it. Jobs run by a queue worker still start with fresh tags.
+- Exception messages are translated through Laravel's translator, in English and Arabic. The English text is unchanged. Publish the files with the `seo-translations` tag to change them.
+
+### From 2.x
 
 The 2.x API keeps working: every method, element, configuration key, publish tag and Blade directive is still there. The upgrade fixes output that 2.x got wrong and adds clearer names; the 2.x names stay as deprecated aliases.
 
-### Requirements
+#### Requirements
 
 The package now depends on `illuminate/*` components instead of `laravel/framework`, and has one line per Laravel version. Install the line of your Laravel version; this one requires PHP 8.1, 8.2 or 8.3 and Laravel 10.0+.
 
-### Renamed APIs
+#### Renamed APIs
 
 | 2.x | Now |
 | --- | --- |
@@ -22,7 +32,7 @@ A configuration file published by 2.x is still read. To move it, publish the new
 The 2.x names are deprecated. They keep working on every current line and are removed in the first line that supports PHP 8.6.
 :::
 
-### Changed Output
+#### Changed Output
 
 - Every value is HTML-escaped. If you passed values that were already escaped, such as `&amp;`, pass the plain text instead.
 - Open Graph tags use the `property` attribute: `<meta property="og:title" ...>`.
@@ -30,7 +40,7 @@ The 2.x names are deprecated. They keep working on every current line and are re
 - The Twitter card renders one `twitter:image`, the first image, instead of `twitter:image0`, `twitter:image1` and so on.
 - Twitter usernames always get a single `@`, so `setSite('@site')` no longer renders `@@site`.
 
-### Fixed Behavior
+#### Fixed Behavior
 
 - `seo()->model()` sets the Open Graph values and skips `null` values.
 - `getType()`, `getSiteName()`, `getCard()`, `getSite()` and `getCreator()` return `null` when nothing is set.
