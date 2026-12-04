@@ -48,6 +48,10 @@ seo()->title->get();            // "Pharaonic"
 seo()->title->clear()->get();   // null
 ```
 
+:::tip Dependency Injection
+Type-hint `Pharaonic\Laravel\SEO\Classes\Manager` in a constructor or method to get the same manager as `seo()`.
+:::
+
 :::tip Render to a String
 `seo()->render()` returns the same HTML as `@seo`, for places outside Blade.
 :::
