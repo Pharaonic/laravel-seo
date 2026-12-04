@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here.
 
+## 12.3.0 - Unreleased
+
+### Added
+
+- Laravel Boost resources: a `resources/boost/guidelines/core.blade.php` guideline and a `seo-development` skill, installed by `php artisan boost:install` on Laravel 12.41.1 and later (Boost 2 installs both, Boost 1 the guideline only). The docs have an AI Ready section.
+
 ## 12.2.0 - 2026-12-04
 
 ### Added
