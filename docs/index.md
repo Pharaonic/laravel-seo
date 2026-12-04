@@ -19,13 +19,13 @@ breadcrumbs:
 card:
   topic: seo
   icon: search
-  tags: seo meta tags open-graph twitter-cards canonical hreflang blade eloquent
+  tags: seo meta tags open-graph twitter-cards canonical hreflang blade eloquent ai-ready laravel-boost
   description: Titles, meta tags, canonical and alternate links, Open Graph and Twitter cards for Laravel, set from controllers, Eloquent models or Blade and printed with one directive.
 
 seo:
   title: "{package.fullName} - Meta Tags, Open Graph and Twitter Cards"
   description: "{package.name} is a Laravel package for page titles, meta tags, canonical and hreflang links, Open Graph and Twitter cards. {package.downloadsShort}+ downloads, {package.license} licensed."
-  keywords: laravel seo, meta tags, open graph, twitter cards, canonical, hreflang, blade
+  keywords: laravel seo, meta tags, open graph, twitter cards, canonical, hreflang, blade, laravel boost, ai ready
   author: Pharaonic
   images:
     - "{package.cover}"

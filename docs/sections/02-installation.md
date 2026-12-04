@@ -4,7 +4,7 @@ Install the package with Composer. The service provider is registered automatica
 
 ### Requirements
 
-- PHP 8.3, 8.4 or 8.5
+- PHP 8.3, 8.4, 8.5 or 8.6
 - Laravel 13.0 or later 13.x releases
 
 ### Composer Installation
